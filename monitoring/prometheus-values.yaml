@@ -1,0 +1,24 @@
+grafana:
+  adminUser: admin
+  adminPassword: diplom2026
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hosts:
+      - grafana.153.51.118.210.nip.io
+    paths:
+      - /
+    pathType: Prefix
+
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+
+alertmanager:
+  enabled: false
