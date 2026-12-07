@@ -1,43 +1,19 @@
-# Дипломный практикум DevOps (Нетология) — Конфигурация Kubernetes и итоговый отчёт
+# Конфигурация Kubernetes и мониторинг (Helm + Manifests)
 
-В данном репозитории размещены манифесты развертывания приложения и конфигурации Helm-чартов (`ingress-nginx` и `kube-prometheus-stack`), а также сводная информация по всем этапам дипломного проекта.
+> **Главный репозиторий дипломного проекта:** [ShishelM/devops-diplom](https://github.com/ShishelM/devops-diplom)
 
----
+Репозиторий `devops-diplom-k8s` содержит Helm-чарты (`ingress-nginx`, `kube-prometheus-stack`) и Kubernetes-манифесты для развертывания тестового приложения (`diplom-app`) с доступом через Yandex Network Load Balancer.
 
-## 1. Ссылки на репозитории и артефакты
+## Основные компоненты и структура
 
-| Компонент | Ссылка / Описание |
-| :--- | :--- |
-| **Облачная инфраструктура (Terraform + CI/CD)** | `https://github.com/ShishelM/devops-diplom-terraform` |
-| **Развертывание кластера Kubernetes (Ansible / Kubespray)** | `https://github.com/ShishelM/devops-diplom-ansible` |
-| **Тестовое приложение (Dockerfile + CI/CD по тегу)** | `https://github.com/ShishelM/devops-diplom-app` |
-| **Docker Hub (собранные образы приложения)** | `https://hub.docker.com/r/shishelm/diplom-app` |
-| **Конфигурация Kubernetes и мониторинг** | `https://github.com/ShishelM/devops-diplom-k8s` |
+* **Маршрутизация:** Yandex NLB (`89.169.153.71`) -> Ingress-контроллер (`ingress-nginx` через `DaemonSet` и `hostNetwork: true`) -> приложение `diplom-app` (2 реплики).
+* **Мониторинг:** стеки Prometheus и Grafana (`kube-prometheus-stack`).
+* **Структура:**
+  * `app/` — манифесты приложения (`deployment.yaml`, `ingress.yaml`, `service.yaml`)
+  * `monitoring/` — пользовательские `values.yaml` для Helm-чартов
+  * `README.md` — описание проекта и инструкции
 
----
-
-## 2. Доступ к развёрнутым сервисам (порт 80)
-
-* **Тестовое веб-приложение (актуальный релиз `v1.0.4`):**
-  * URL: `http://app.89.169.153.71.nip.io/`
-* **Веб-интерфейс Grafana (`kube-prometheus-stack`):**
-  * URL: `http://grafana.89.169.153.71.nip.io/`
-  * **Логин:** `admin`
-  * **Пароль:** `diplom2026`
-
----
-
-## 3. Структура репозитория `devops-diplom-k8s`
-
-* `monitoring/ingress-nginx-values.yaml` — конфигурация `ingress-nginx` в режиме `DaemonSet` (`hostNetwork: true`) для приёма HTTP-трафика на 80 порту worker-нод.
-* `monitoring/prometheus-values.yaml` — конфигурация `kube-prometheus-stack` (Prometheus + Grafana с настроенным Ingress).
-* `app/deployment.yaml` — Deployment тестового приложения `diplom-app` (2 реплики).
-* `app/service.yaml` — внутренний сервис `ClusterIP` для приложения.
-* `app/ingress.yaml` — правило маршрутизации Ingress для доступа к приложению по 80 порту.
-
----
-
-## 4. Команды развертывания в кластере
+## Краткий порядок развертывания
 
 ```bash
 # 1. Установка Ingress NGINX Controller
@@ -53,19 +29,9 @@ helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
 # 3. Развертывание тестового приложения
 kubectl apply -f app/
 ```
+
+Доступные сервисы:
+* **Приложение:** `http://app.89.169.153.71.nip.io/`
+* **Grafana:** `http://grafana.89.169.153.71.nip.io/` (логин: `admin`, пароль: `diplom2026`)
+
 ---
-
-## 5. Скриншоты работы CI/CD и развёрнутых сервисов
-
-### 5.1. CI/CD пайплайн инфраструктуры (Terraform)
-![Terraform CI/CD](img/image.png)
-
-### 5.2. CI/CD пайплайн сборки и деплоя приложения по тегу (`v1.0.4`)
-![App CI/CD](image-1.png)
-
-### 5.3. Тестовое веб-приложение (порт 80)
-![Web App](screenshots/app-web.png)
-
-### 5.4. Веб-интерфейс мониторинга Grafana (порт 80)
-![Grafana Dashboard](screenshots/grafana.png)
-EOF
