@@ -5,7 +5,7 @@ grafana:
     enabled: true
     ingressClassName: nginx
     hosts:
-      - grafana.153.51.118.210.nip.io
+      - grafana.89.169.153.71.nip.io
     paths:
       - /
     pathType: Prefix

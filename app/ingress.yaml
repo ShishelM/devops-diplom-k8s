@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: app.153.51.118.210.nip.io
+    - host: app.89.169.153.71.nip.io
       http:
         paths:
           - path: /

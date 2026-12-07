@@ -19,9 +19,9 @@
 ## 2. Доступ к развёрнутым сервисам (порт 80)
 
 * **Тестовое веб-приложение (актуальный релиз `v1.0.4`):**
-  * URL: `http://app.153.51.118.210.nip.io/`
+  * URL: `http://app.89.169.153.71.nip.io/`
 * **Веб-интерфейс Grafana (`kube-prometheus-stack`):**
-  * URL: `http://grafana.153.51.118.210.nip.io/`
+  * URL: `http://grafana.89.169.153.71.nip.io/`
   * **Логин:** `admin`
   * **Пароль:** `diplom2026`
 
@@ -53,3 +53,19 @@ helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
 # 3. Развертывание тестового приложения
 kubectl apply -f app/
 ```
+---
+
+## 5. Скриншоты работы CI/CD и развёрнутых сервисов
+
+### 5.1. CI/CD пайплайн инфраструктуры (Terraform)
+![Terraform CI/CD](img/image.png)
+
+### 5.2. CI/CD пайплайн сборки и деплоя приложения по тегу (`v1.0.4`)
+![App CI/CD](image-1.png)
+
+### 5.3. Тестовое веб-приложение (порт 80)
+![Web App](screenshots/app-web.png)
+
+### 5.4. Веб-интерфейс мониторинга Grafana (порт 80)
+![Grafana Dashboard](screenshots/grafana.png)
+EOF
